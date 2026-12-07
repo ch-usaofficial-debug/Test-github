@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CyberShield Security Center</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Orbitron',sans-serif;
+}
+
+body{
+background:#030712;
+color:#fff;
+overflow-x:hidden;
+}
+
+body::before{
+content:'';
+position:fixed;
+width:100%;
+height:100%;
+background:
+radial-gradient(circle at top left,#00ffcc22,transparent 30%),
+radial-gradient(circle at bottom right,#00d4ff22,transparent 30%);
+z-index:-1;
+}
+
+header{
+padding:20px;
+text-align:center;
+font-size:32px;
+font-weight:800;
+color:#00ffd5;
+text-shadow:0 0 20px #00ffd5;
+}
+
+.dashboard{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(380px,1fr));
+gap:20px;
+padding:20px;
+}
+
+.card{
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(20px);
+border:1px solid rgba(255,255,255,0.1);
+border-radius:20px;
+padding:20px;
+box-shadow:
+0 0 20px rgba(0,255,255,.1),
+0 0 40px rgba(0,255,255,.05);
+}
+
+.card h2{
+margin-bottom:15px;
+color:#00d5ff;
+}
+
+input,textarea{
+width:100%;
+padding:14px;
+background:#111827;
+border:none;
+border-radius:12px;
+color:white;
+margin-bottom:15px;
+}
+
+button{
+padding:14px 22px;
+border:none;
+border-radius:12px;
+cursor:pointer;
+background:linear-gradient(45deg,#00d4ff,#00ff95);
+font-weight:bold;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+.result{
+margin-top:15px;
+padding:15px;
+border-radius:10px;
+background:#0f172a;
+}
+
+.status-safe{
+color:#00ff88;
+}
+
+.status-danger{
+color:#ff3b3b;
+}
+
+.stats{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:15px;
+margin-top:10px;
+}
+
+.stat{
+padding:15px;
+background:#081018;
+border-radius:15px;
+text-align:center;
+}
+
+.number{
+font-size:26px;
+font-weight:bold;
+color:#00ffd5;
+}
+
+.network-log{
+height:250px;
+overflow:auto;
+background:#000;
+padding:10px;
+font-family:monospace;
+border-radius:10px;
+margin-top:15px;
+}
+
+.log{
+padding:5px;
+border-bottom:1px solid rgba(255,255,255,.05);
+color:#00ff95;
+}
+
+.threat-feed{
+height:220px;
+overflow:auto;
+}
+
+.feed-item{
+padding:12px;
+margin-bottom:10px;
+background:#111827;
+border-left:4px solid red;
+border-radius:8px;
+}
+
+.chart{
+height:220px;
+display:flex;
+align-items:flex-end;
+gap:8px;
+margin-top:20px;
+}
+
+.bar{
+width:30px;
+background:linear-gradient(#00ffd5,#00aaff);
+border-radius:8px 8px 0 0;
+}
+
+footer{
+text-align:center;
+padding:15px;
+color:#7c8899;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+🛡 CyberShield Security Center
+</header>
+
+<div class="dashboard">
+
+<div class="card">
+<h2>🔎 Phishing URL Detector</h2>
+
+<input id="urlInput"
+placeholder="Enter URL">
+
+<button onclick="analyzeURL()">
+Analyze URL
+</button>
+
+<div class="result" id="urlResult">
+Awaiting Scan...
+</div>
+</div>
+
+<div class="card">
+<h2>📧 Phishing Email Detector</h2>
+
+<textarea id="emailText"
+rows="7"
+placeholder="Paste suspicious email here..."></textarea>
+
+<button onclick="analyzeEmail()">
+Analyze Email
+</button>
+
+<div class="result" id="emailResult">
+Awaiting Analysis...
+</div>
+</div>
+
+<div class="card">
+<h2>📊 Security Statistics</h2>
+
+<div class="stats">
+
+<div class="stat">
+<div class="number">352</div>
+Threats Blocked
+</div>
+
+<div class="stat">
+<div class="number">98%</div>
+Detection Rate
+</div>
+
+<div class="stat">
+<div class="number">18</div>
+Active Alerts
+</div>
+
+<div class="stat">
+<div class="number">784</div>
+Secure Requests
+</div>
+
+</div>
+
+<div class="chart">
+<div class="bar" style="height:120px"></div>
+<div class="bar" style="height:80px"></div>
+<div class="bar" style="height:150px"></div>
+<div class="bar" style="height:50px"></div>
+<div class="bar" style="height:200px"></div>
+<div class="bar" style="height:140px"></div>
+</div>
+</div>
+
+<div class="card">
+<h2>📡 Packet Sniffer Dashboard</h2>
+
+<button onclick="generateTraffic()">
+Start Monitoring
+</button>
+
+<div class="network-log" id="trafficLog"></div>
+</div>
+
+<div class="card">
+<h2>⚠ Threat Intelligence Feed</h2>
+
+<div class="threat-feed">
+
+<div class="feed-item">
+High Risk Domain Detected
+</div>
+
+<div class="feed-item">
+New Credential Harvesting Campaign
+</div>
+
+<div class="feed-item">
+Ransomware IOC Updated
+</div>
+
+<div class="feed-item">
+Malicious IP Alert
+</div>
+
+</div>
+</div>
+
+<div class="card">
+<h2>🤖 AI Threat Score</h2>
+
+<div style="font-size:80px;text-align:center;color:red;">
+87%
+</div>
+
+<div style="text-align:center">
+High Risk Level
+</div>
+</div>
+
+</div>
+
+<footer>
+CyberShield © 2026 Advanced Cybersecurity Platform
+</footer>
+
+<script>
+
+function analyzeURL(){
+
+let url=document.getElementById('urlInput').value;
+let result=document.getElementById('urlResult');
+
+let suspicious=
+url.includes('@') ||
+url.includes('login') ||
+url.includes('verify') ||
+url.includes('secure');
+
+if(suspicious){
+
+result.innerHTML=
+'<span class="status-danger">⚠ Possible Phishing URL Detected</span>';
+
+}else{
+
+result.innerHTML=
+'<span class="status-safe">✅ URL Appears Safe</span>';
+}
+}
+
+function analyzeEmail(){
+
+let text=document.getElementById('emailText').value.toLowerCase();
+let result=document.getElementById('emailResult');
+
+let risk=
+text.includes('urgent') ||
+text.includes('bank') ||
+text.includes('verify') ||
+text.includes('password');
+
+if(risk){
+
+result.innerHTML=
+'<span class="status-danger">⚠ High Phishing Probability</span>';
+
+}else{
+
+result.innerHTML=
+'<span class="status-safe">✅ No Major Indicators Found</span>';
+}
+}
+
+function generateTraffic(){
+
+let log=document.getElementById('trafficLog');
+
+log.innerHTML='';
+
+let packets=[
+'TCP 192.168.1.10 → 142.250.186.14',
+'UDP 172.16.1.5 → 8.8.8.8',
+'HTTP GET /login',
+'DNS Query microsoft.com',
+'TLS Handshake Established',
+'HTTPS Request api.github.com'
+];
+
+let i=0;
+
+let interval=setInterval(()=>{
+
+let div=document.createElement('div');
+div.className='log';
+div.textContent=
+new Date().toLocaleTimeString()
++' | '
++packets[Math.floor(Math.random()*packets.length)];
+
+log.prepend(div);
+
+i++;
+
+if(i>25)
+clearInterval(interval);
+
+},500);
+}
+
+</script>
+
+</body>
+</html>
