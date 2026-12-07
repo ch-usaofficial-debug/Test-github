@@ -1,392 +1,139 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>CyberShield Security Center</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&display=swap" rel="stylesheet">
-
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CyberKit – Security Toolkit</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <style>
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:'Orbitron',sans-serif;
-}
+:root{--bg:#070b14;--c:#0e1627cc;--b:#1e2b45;--a:#00e5a8;--a2:#6c5ce7;--t:#d7e2f5;--m:#7c8aa5;--w:#ffb020;--bad:#ff4d6d}
+*{box-sizing:border-box;margin:0}
+body{font:14px system-ui,sans-serif;background:radial-gradient(circle at 85% 0,#1b1458 0,transparent 45%),radial-gradient(circle at 0 100%,#063a3a 0,transparent 40%),var(--bg);color:var(--t);display:flex;min-height:100vh}
+nav{width:235px;padding:22px 14px;background:#0a1020e6;border-right:1px solid var(--b);position:sticky;top:0;height:100vh;flex-shrink:0}
+nav h1{font-size:20px;margin:0 8px 22px;background:linear-gradient(90deg,var(--a),var(--a2));-webkit-background-clip:text;color:transparent}
+nav button{display:block;width:100%;text-align:left;padding:11px 12px;margin-bottom:6px;border:1px solid transparent;border-radius:10px;background:none;color:var(--m);font-size:14px;cursor:pointer;transition:.2s}
+nav button:hover{color:var(--t);background:#ffffff0a}
+nav button.on{color:var(--a);background:#00e5a812;border-color:#00e5a840;box-shadow:0 0 18px #00e5a815}
+nav small{position:absolute;bottom:18px;left:20px;right:14px;color:var(--m);font-size:11px;line-height:1.4}
+main{flex:1;padding:28px;max-width:1100px}
+.tab{display:none;animation:f .3s}.tab.on{display:block}@keyframes f{from{opacity:0;transform:translateY(8px)}}
+h2{font-size:24px;margin-bottom:4px}.sub{color:var(--m);margin-bottom:18px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:16px}
+.card{background:var(--c);border:1px solid var(--b);border-radius:14px;padding:18px;backdrop-filter:blur(8px)}
+.card h3{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--a);margin-bottom:12px}
+input,textarea,select{width:100%;padding:11px 12px;background:#060b16;border:1px solid var(--b);border-radius:9px;color:var(--t);font:inherit;margin-bottom:10px;outline:none}
+input:focus,textarea:focus{border-color:var(--a);box-shadow:0 0 0 3px #00e5a820}
+input[type=checkbox]{width:auto;margin:0 4px 0 12px}input[type=range]{padding:0;accent-color:var(--a)}
+textarea{min-height:60px;font:12px monospace}
+.btn{padding:10px 18px;border:0;border-radius:9px;background:linear-gradient(135deg,var(--a),#00b4d8);color:#03150f;font-weight:700;cursor:pointer;margin:0 6px 8px 0;transition:.2s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 18px #00e5a830}.btn.s{background:#1a2640;color:var(--t)}
+.o{margin-top:8px;max-height:420px;overflow:auto}
+.r{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px solid #ffffff0d;word-break:break-all}
+.r span{color:var(--m);flex-shrink:0}.r b{font-weight:500;text-align:right;cursor:pointer}.ok{color:var(--a)}.w{color:var(--w)}.bad{color:var(--bad)}
+.bar{height:9px;background:#1a2640;border-radius:9px;overflow:hidden;margin:6px 0 12px}.bar i{display:block;height:100%;width:0;transition:.4s}
+.chip{display:inline-block;padding:5px 10px;margin:3px;border-radius:20px;background:#1a2640;color:var(--t);font-size:12px;text-decoration:none}
+a.chip:hover{background:var(--a2)}.chip.bad{background:#ff4d6d22;color:var(--bad)}
+.big{font-size:38px;font-weight:800}.drop{border:2px dashed var(--b);border-radius:14px;padding:34px;text-align:center;color:var(--m);cursor:pointer;transition:.2s}
+.drop:hover,.drop.h{border-color:var(--a);color:var(--a);background:#00e5a808}.note{font-size:12px;color:var(--m);margin-top:6px}
+@media(max-width:800px){body{flex-direction:column}nav{width:100%;height:auto;position:static;display:flex;overflow:auto;gap:6px;padding:10px}nav h1,nav small{display:none}nav button{white-space:nowrap;width:auto;margin:0}main{padding:16px}}
+</style></head><body>
+<nav><h1>🛡 CyberKit</h1>
+<button class="on" data-t="t1">📡 Network Scanner</button><button data-t="t2">🔎 OSINT Toolkit</button><button data-t="t3">🌐 Website Scanner</button><button data-t="t4">📱 APK Analyzer</button><button data-t="t5">🔑 Password Toolkit</button>
+<small>⚠ Sirf apne ya authorized systems par use karein. Sab kuch browser me chalta hai.</small></nav>
+<main>
+<section class="tab on" id="t1"><h2>Network Scanner</h2><p class="sub">Port probe, device discovery &amp; network info (browser-based)</p>
+<div class="g"><div class="card"><h3>Open Port Detection</h3><input id="nh" value="localhost" placeholder="IP / host"><input id="np" value="80,443,3000,3306,5432,6379,8000,8080,8443,9200"><button class="btn" id="nsB">Scan Ports</button><div class="o" id="no"></div><p class="note">Mixed-content se bachne ke liye file ko locally open karein. Non-HTTP ports "closed" dikh sakte hain.</p></div>
+<div class="card"><h3>Device Discovery (/24)</h3><input id="nb" value="192.168.1" placeholder="192.168.1"><button class="btn" id="sw">Sweep Subnet</button><div class="o" id="so"></div></div>
+<div class="card"><h3>Network Information</h3><div id="ni">Loading…</div></div></div></section>
 
-body{
-background:#030712;
-color:#fff;
-overflow-x:hidden;
-}
+<section class="tab" id="t2"><h2>OSINT Toolkit</h2><p class="sub">Domain, DNS, WHOIS (RDAP) &amp; username search</p>
+<div class="g"><div class="card"><h3>Domain Intel</h3><input id="od" placeholder="example.com"><button class="btn" id="dB">DNS Lookup</button><button class="btn s" id="wB">WHOIS</button><div class="o" id="oo"></div></div>
+<div class="card"><h3>Username Search</h3><input id="ou" placeholder="username"><button class="btn" id="uB">Search</button><div class="o" id="uo"></div></div></div></section>
 
-body::before{
-content:'';
-position:fixed;
-width:100%;
-height:100%;
-background:
-radial-gradient(circle at top left,#00ffcc22,transparent 30%),
-radial-gradient(circle at bottom right,#00d4ff22,transparent 30%);
-z-index:-1;
-}
+<section class="tab" id="t3"><h2>Website Security Scanner</h2><p class="sub">Headers, SSL, DNS security &amp; basic checks</p>
+<div class="g"><div class="card"><h3>Target</h3><input id="wu" placeholder="https://example.com"><textarea id="wh" placeholder="(Optional) curl -sI output yahan paste karein – browser CORS headers chhupa deta hai"></textarea><button class="btn" id="wB2">Scan</button><div class="o" id="wo"></div></div></div></section>
 
-header{
-padding:20px;
-text-align:center;
-font-size:32px;
-font-weight:800;
-color:#00ffd5;
-text-shadow:0 0 20px #00ffd5;
-}
+<section class="tab" id="t4"><h2>APK Analyzer</h2><p class="sub">Permissions, manifest, SDKs &amp; suspicious config – file device se bahar nahi jati</p>
+<div class="drop" id="dz">📦 APK drop karein ya click karein<input type="file" id="af" accept=".apk" hidden></div><div class="g" id="ao" style="margin-top:16px"></div></section>
 
-.dashboard{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(380px,1fr));
-gap:20px;
-padding:20px;
-}
-
-.card{
-background:rgba(255,255,255,0.05);
-backdrop-filter:blur(20px);
-border:1px solid rgba(255,255,255,0.1);
-border-radius:20px;
-padding:20px;
-box-shadow:
-0 0 20px rgba(0,255,255,.1),
-0 0 40px rgba(0,255,255,.05);
-}
-
-.card h2{
-margin-bottom:15px;
-color:#00d5ff;
-}
-
-input,textarea{
-width:100%;
-padding:14px;
-background:#111827;
-border:none;
-border-radius:12px;
-color:white;
-margin-bottom:15px;
-}
-
-button{
-padding:14px 22px;
-border:none;
-border-radius:12px;
-cursor:pointer;
-background:linear-gradient(45deg,#00d4ff,#00ff95);
-font-weight:bold;
-}
-
-button:hover{
-transform:scale(1.05);
-}
-
-.result{
-margin-top:15px;
-padding:15px;
-border-radius:10px;
-background:#0f172a;
-}
-
-.status-safe{
-color:#00ff88;
-}
-
-.status-danger{
-color:#ff3b3b;
-}
-
-.stats{
-display:grid;
-grid-template-columns:repeat(2,1fr);
-gap:15px;
-margin-top:10px;
-}
-
-.stat{
-padding:15px;
-background:#081018;
-border-radius:15px;
-text-align:center;
-}
-
-.number{
-font-size:26px;
-font-weight:bold;
-color:#00ffd5;
-}
-
-.network-log{
-height:250px;
-overflow:auto;
-background:#000;
-padding:10px;
-font-family:monospace;
-border-radius:10px;
-margin-top:15px;
-}
-
-.log{
-padding:5px;
-border-bottom:1px solid rgba(255,255,255,.05);
-color:#00ff95;
-}
-
-.threat-feed{
-height:220px;
-overflow:auto;
-}
-
-.feed-item{
-padding:12px;
-margin-bottom:10px;
-background:#111827;
-border-left:4px solid red;
-border-radius:8px;
-}
-
-.chart{
-height:220px;
-display:flex;
-align-items:flex-end;
-gap:8px;
-margin-top:20px;
-}
-
-.bar{
-width:30px;
-background:linear-gradient(#00ffd5,#00aaff);
-border-radius:8px 8px 0 0;
-}
-
-footer{
-text-align:center;
-padding:15px;
-color:#7c8899;
-}
-</style>
-</head>
-
-<body>
-
-<header>
-🛡 CyberShield Security Center
-</header>
-
-<div class="dashboard">
-
-<div class="card">
-<h2>🔎 Phishing URL Detector</h2>
-
-<input id="urlInput"
-placeholder="Enter URL">
-
-<button onclick="analyzeURL()">
-Analyze URL
-</button>
-
-<div class="result" id="urlResult">
-Awaiting Scan...
-</div>
-</div>
-
-<div class="card">
-<h2>📧 Phishing Email Detector</h2>
-
-<textarea id="emailText"
-rows="7"
-placeholder="Paste suspicious email here..."></textarea>
-
-<button onclick="analyzeEmail()">
-Analyze Email
-</button>
-
-<div class="result" id="emailResult">
-Awaiting Analysis...
-</div>
-</div>
-
-<div class="card">
-<h2>📊 Security Statistics</h2>
-
-<div class="stats">
-
-<div class="stat">
-<div class="number">352</div>
-Threats Blocked
-</div>
-
-<div class="stat">
-<div class="number">98%</div>
-Detection Rate
-</div>
-
-<div class="stat">
-<div class="number">18</div>
-Active Alerts
-</div>
-
-<div class="stat">
-<div class="number">784</div>
-Secure Requests
-</div>
-
-</div>
-
-<div class="chart">
-<div class="bar" style="height:120px"></div>
-<div class="bar" style="height:80px"></div>
-<div class="bar" style="height:150px"></div>
-<div class="bar" style="height:50px"></div>
-<div class="bar" style="height:200px"></div>
-<div class="bar" style="height:140px"></div>
-</div>
-</div>
-
-<div class="card">
-<h2>📡 Packet Sniffer Dashboard</h2>
-
-<button onclick="generateTraffic()">
-Start Monitoring
-</button>
-
-<div class="network-log" id="trafficLog"></div>
-</div>
-
-<div class="card">
-<h2>⚠ Threat Intelligence Feed</h2>
-
-<div class="threat-feed">
-
-<div class="feed-item">
-High Risk Domain Detected
-</div>
-
-<div class="feed-item">
-New Credential Harvesting Campaign
-</div>
-
-<div class="feed-item">
-Ransomware IOC Updated
-</div>
-
-<div class="feed-item">
-Malicious IP Alert
-</div>
-
-</div>
-</div>
-
-<div class="card">
-<h2>🤖 AI Threat Score</h2>
-
-<div style="font-size:80px;text-align:center;color:red;">
-87%
-</div>
-
-<div style="text-align:center">
-High Risk Level
-</div>
-</div>
-
-</div>
-
-<footer>
-CyberShield © 2026 Advanced Cybersecurity Platform
-</footer>
-
+<section class="tab" id="t5"><h2>Password Security Toolkit</h2><p class="sub">Strength, entropy, hash &amp; generator</p>
+<div class="g"><div class="card"><h3>Strength &amp; Entropy</h3><input id="pw" type="text" placeholder="Password type karein" autocomplete="off"><div class="bar"><i id="pb"></i></div><div id="po"></div><button class="btn s" id="hb">Check Breaches (HIBP)</button><div id="hbo" class="note"></div></div>
+<div class="card"><h3>Hash Generator</h3><textarea id="hi" placeholder="Text…"></textarea><div class="o" id="ho"></div></div>
+<div class="card"><h3>Secure Generator</h3><input id="gl" type="range" min="8" max="64" value="20"><div class="note" id="glv">Length: 20</div><label><input type="checkbox" id="g1" checked>a-z</label><label><input type="checkbox" id="g2" checked>A-Z</label><label><input type="checkbox" id="g3" checked>0-9</label><label><input type="checkbox" id="g4" checked>!@#</label><br><br><input id="go" readonly><button class="btn" id="gB">Generate</button><button class="btn s" id="gc">Copy</button></div></div></section>
+</main>
 <script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+$$('nav button').forEach(b=>b.onclick=()=>{$$('nav button,.tab').forEach(e=>e.classList.remove('on'));b.classList.add('on');$('#'+b.dataset.t).classList.add('on')});
+const row=(k,v,s='')=>`<div class="r"><span>${k}</span><b class="${s}">${v}</b></div>`,esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),
+clean=v=>v.trim().replace(/^https?:\/\//,'').split(/[/?#]/)[0],
+D=(n,t)=>fetch(`https://cloudflare-dns.com/dns-query?name=${n}&type=${t}`,{headers:{accept:'application/dns-json'}}).then(r=>r.json());
+document.addEventListener('click',e=>{if(e.target.matches('.r b')){navigator.clipboard?.writeText(e.target.textContent)}});
 
-function analyzeURL(){
+/* 1. NETWORK */
+const SV={21:'FTP',22:'SSH',80:'HTTP',443:'HTTPS',3000:'Node',3306:'MySQL',5432:'Postgres',6379:'Redis',8080:'HTTP-Alt',8443:'HTTPS-Alt',9200:'Elastic',8000:'HTTP-Alt'};
+const probe=(h,p,ms=1500)=>{const t=performance.now(),c=new AbortController(),i=setTimeout(()=>c.abort(),ms);return fetch(`http://${h}:${p}`,{mode:'no-cors',signal:c.signal,cache:'no-store'}).then(()=>'open').catch(()=>performance.now()-t<ms-80?'closed':'filtered').finally(()=>clearTimeout(i))};
+$('#nsB').onclick=async()=>{const h=clean($('#nh').value)||'localhost',ps=$('#np').value.split(',').map(x=>+x.trim()).filter(Boolean),o=$('#no');o.textContent='Scanning…';const r=await Promise.all(ps.map(p=>probe(h,p)));o.innerHTML=ps.map((p,i)=>row(`${p} ${SV[p]||''}`,r[i],r[i]=='open'?'ok':r[i]=='filtered'?'w':'')).join('')};
+$('#sw').onclick=async()=>{const b=$('#nb').value.trim(),o=$('#so');let f=[],i=0;o.textContent=`Sweeping ${b}.1-254…`;await Promise.all(Array(40).fill(0).map(async()=>{while(i<254){const n=++i;if(await probe(`${b}.${n}`,80,700)!='filtered')f.push(n)}}));o.innerHTML=f.sort((a,b)=>a-b).map(n=>row(`${b}.${n}`,'responding','ok')).join('')||'Koi device respond nahi hua'};
+const lip=()=>new Promise(r=>{const p=new RTCPeerConnection({iceServers:[]});p.createDataChannel('');p.onicecandidate=e=>{const m=e.candidate&&/(\d+\.\d+\.\d+\.\d+)/.exec(e.candidate.candidate);if(m){r(m[1]);p.close()}};p.createOffer().then(o=>p.setLocalDescription(o));setTimeout(()=>r('hidden (mDNS)'),1500)});
+(async()=>{const c=navigator.connection||{};let j={};try{j=await(await fetch('https://ipwho.is/')).json()}catch{}
+$('#ni').innerHTML=row('Public IP',j.ip||'—')+row('ISP',j.connection?.isp||'—')+row('Location',[j.city,j.country].filter(Boolean).join(', ')||'—')+row('Local IP',await lip())+row('Connection',c.effectiveType||'—')+row('Downlink',c.downlink?c.downlink+' Mbps':'—')+row('RTT',c.rtt?c.rtt+' ms':'—')+row('Online',navigator.onLine?'yes':'no','ok')+row('Platform',esc(navigator.platform))})();
 
-let url=document.getElementById('urlInput').value;
-let result=document.getElementById('urlResult');
+/* 2. OSINT */
+const T={1:'A',28:'AAAA',15:'MX',2:'NS',16:'TXT',5:'CNAME',6:'SOA'};
+$('#dB').onclick=async()=>{const d=clean($('#od').value),o=$('#oo');o.textContent='Looking up…';let h='';try{for(const t of Object.values(T)){h+=((await D(d,t)).Answer||[]).map(x=>row(T[x.type]||x.type,esc(x.data))).join('')}}catch{h='Error'}o.innerHTML=h||'No records'};
+$('#wB').onclick=async()=>{const d=clean($('#od').value),o=$('#oo');o.textContent='RDAP query…';try{const j=await(await fetch('https://rdap.org/domain/'+d)).json(),rg=(j.entities||[]).find(e=>e.roles?.includes('registrar'))?.vcardArray?.[1]?.find(x=>x[0]=='fn')?.[3];
+o.innerHTML=row('Domain',esc(j.ldhName))+row('Registrar',esc(rg||'—'))+row('Status',esc((j.status||[]).join(', ')))+(j.events||[]).map(e=>row(e.eventAction,e.eventDate.slice(0,10))).join('')+row('Nameservers',esc((j.nameservers||[]).map(n=>n.ldhName.toLowerCase()).join(', ')))}catch{o.textContent='WHOIS data nahi mila'}};
+const U=[['GitHub','github.com/'],['X','x.com/'],['Instagram','instagram.com/'],['Reddit','reddit.com/user/'],['TikTok','tiktok.com/@'],['YouTube','youtube.com/@'],['LinkedIn','linkedin.com/in/'],['Pinterest','pinterest.com/'],['Twitch','twitch.tv/'],['Medium','medium.com/@'],['GitLab','gitlab.com/'],['Telegram','t.me/']];
+$('#uB').onclick=()=>{const u=encodeURIComponent($('#ou').value.trim());$('#uo').innerHTML=u?U.map(([n,p])=>`<a class="chip" target="_blank" rel="noopener" href="https://${p}${u}">${n} ↗</a>`).join(''):''};
 
-let suspicious=
-url.includes('@') ||
-url.includes('login') ||
-url.includes('verify') ||
-url.includes('secure');
+/* 3. WEBSITE SCANNER */
+$('#wB2').onclick=async()=>{let u=$('#wu').value.trim();if(!/^https?:/.test(u))u='https://'+u;const o=$('#wo');let L;try{L=new URL(u)}catch{return o.textContent='Invalid URL'}const h=L.hostname,dm=h.replace(/^www\./,'');o.textContent='Scanning…';let s=0,t=0,H='';
+const add=(k,v,ok,w=10,wn)=>{t+=w;if(ok)s+=w;H+=row(k,v,ok?'ok':wn?'w':'bad')};
+add('HTTPS',L.protocol=='https:'?'enabled':'not used',L.protocol=='https:');
+try{await fetch('https://'+h,{mode:'no-cors'});add('SSL certificate','valid & trusted',1)}catch{add('SSL certificate','invalid / unreachable',0)}
+let m={};const P=$('#wh').value.trim();
+if(P)P.split('\n').forEach(l=>{const i=l.indexOf(':');if(i>0)m[l.slice(0,i).trim().toLowerCase()]=l.slice(i+1).trim()});
+else for(const f of[u,'https://corsproxy.io/?url='+encodeURIComponent(u)]){try{(await fetch(f)).headers.forEach((v,k)=>m[k]=v);if(m['content-security-policy']||m['strict-transport-security']||m['x-frame-options'])break}catch{}}
+const HD=[['strict-transport-security','HSTS'],['content-security-policy','CSP (XSS)'],['x-frame-options','X-Frame (Clickjacking)'],['x-content-type-options','X-Content-Type'],['referrer-policy','Referrer-Policy'],['permissions-policy','Permissions-Policy']];
+if(!P&&!HD.some(x=>m[x[0]]))H+=row('Headers','browser ne chhupaye (CORS) – curl -sI paste karein','w');
+else{HD.forEach(([k,n])=>add(n,m[k]?esc(m[k].slice(0,55)):'missing',!!m[k]));['server','x-powered-by'].forEach(k=>m[k]&&add('Info leak: '+k,esc(m[k]),!/\d/.test(m[k]),5,1))}
+try{const a=await D(h,'A');add('DNSSEC',a.AD?'validated':'not signed',a.AD,10,1);
+add('CAA record',(await D(dm,'CAA')).Answer?'present':'none',!!(await D(dm,'CAA')).Answer,5,1);
+const tx=((await D(dm,'TXT')).Answer||[]).map(x=>x.data).join(' '),dc=((await D('_dmarc.'+dm,'TXT')).Answer||[]).map(x=>x.data).join(' ');
+add('SPF',/v=spf1/.test(tx)?'present':'missing',/v=spf1/.test(tx),5,1);add('DMARC',/DMARC1/i.test(dc)?esc(dc.slice(0,50)):'missing',/DMARC1/i.test(dc),5,1)}catch{H+=row('DNS','lookup failed','w')}
+const p=Math.round(s/t*100),g=p>=85?'A':p>=70?'B':p>=50?'C':'D',col=p>=70?'var(--a)':p>=50?'var(--w)':'var(--bad)';
+o.innerHTML=`<div class="big" style="color:${col}">${g} <small style="font-size:16px">${p}/100</small></div><div class="bar"><i style="width:${p}%;background:${col}"></i></div>`+H};
 
-if(suspicious){
+/* 4. APK */
+const DG=/(CAMERA|RECORD_AUDIO|SMS|CONTACTS|FINE_LOCATION|BACKGROUND_LOCATION|CALL_LOG|READ_PHONE|SYSTEM_ALERT|REQUEST_INSTALL|MANAGE_EXTERNAL|ACCESSIBILITY|CALL_PHONE|DEVICE_ADMIN|QUERY_ALL_PACKAGES|WRITE_SETTINGS)/;
+const SDK=[['com.google.firebase','Firebase'],['com.google.android.gms','Google Play Services'],['com.facebook','Facebook SDK'],['com.onesignal','OneSignal'],['com.appsflyer','AppsFlyer'],['com.adjust','Adjust'],['com.unity3d','Unity'],['io.flutter','Flutter'],['com.google.android.play','Play Core'],['com.applovin','AppLovin'],['com.google.android.gms.ads','AdMob']];
+function axml(buf){const d=new DataView(buf),u=o=>d.getUint32(o,true),h=o=>d.getUint16(o,true),n=u(16),ut=u(24)&256,ss=u(28),S=[];
+for(let i=0;i<n;i++){let o=8+ss+u(36+i*4),s='';if(ut){if(d.getUint8(o++)&128)o++;let b=d.getUint8(o++);if(b&128)b=((b&127)<<8)|d.getUint8(o++);s=new TextDecoder().decode(new Uint8Array(buf,o,b))}else{let l=h(o);o+=2;if(l&32768){l=((l&32767)<<16)|h(o);o+=2}for(let j=0;j<l;j++)s+=String.fromCharCode(h(o+j*2))}S.push(s)}
+const X=[];for(let p=8+u(12);p<buf.byteLength;){const t=h(p),z=u(p+4);if(!z)break;if(t==0x102){const a={};for(let i=0;i<h(p+28);i++){const q=p+36+i*20,ty=d.getUint8(q+15),dt=u(q+16);a[S[u(q+4)]]=ty==3?S[u(q+8)]:ty==18?dt!=0:ty==16?dt|0:ty==17?'0x'+dt.toString(16):ty==1?'@'+dt.toString(16):dt}X.push({t:S[u(p+20)],a})}p+=z}return X}
+async function apk(f){const o=$('#ao');o.innerHTML='<div class="card">Parsing…</div>';try{const z=await JSZip.loadAsync(f),fl=Object.keys(z.files),mf=z.file('AndroidManifest.xml');if(!mf)throw'AndroidManifest.xml nahi mila';
+const X=axml(await mf.async('arraybuffer')),A=t=>X.filter(x=>x.t==t),m=A('manifest')[0]?.a||{},ap=A('application')[0]?.a||{},us=A('uses-sdk')[0]?.a||{},
+pm=A('uses-permission').map(x=>x.a.name||''),dg=pm.filter(p=>DG.test(p)),cp=['activity','service','receiver','provider'].flatMap(t=>A(t).map(x=>({t,...x.a}))),
+ex=cp.filter(c=>c.exported===true&&!c.permission),all=fl.join(' ')+cp.map(c=>c.name).join(' '),
+sk=[...new Set([...SDK.filter(([r])=>all.includes(r)).map(x=>x[1]),...(/flutter_assets/.test(all)?['Flutter']:[]),...(/libreactnative/.test(all)?['React Native']:[]),...(/\.kt|kotlin\//.test(all)?['Kotlin']:[])])],
+abi=[...new Set(fl.filter(x=>/^lib\/[^/]+\//.test(x)).map(x=>x.split('/')[1]))],
+sus=[];ap.debuggable===true&&sus.push(['Debuggable build','bad']);ap.allowBackup!==false&&sus.push(['allowBackup enabled','w']);ap.usesCleartextTraffic===true&&sus.push(['Cleartext HTTP allowed','bad']);
+dg.length>4&&sus.push([dg.length+' dangerous permissions','bad']);ex.length&&sus.push([ex.length+' exported components w/o permission','w']);(us.targetSdkVersion<30)&&sus.push(['Old targetSdk '+us.targetSdkVersion,'w']);pm.some(p=>/REQUEST_INSTALL|ACCESSIBILITY|SYSTEM_ALERT/.test(p))&&sus.push(['Sideload/overlay/accessibility perms','bad']);
+const dex=fl.filter(x=>/^classes\d*\.dex$/.test(x)).length,sig=fl.some(x=>/^META-INF\/.*\.(RSA|DSA|EC)$/i.test(x));
+o.innerHTML=`<div class="card"><h3>Manifest</h3>${row('File',esc(f.name))}${row('Package',esc(m.package||'—'))}${row('Version',esc((m.versionName||'—')+' ('+(m.versionCode??'—')+')'))}${row('minSdk / targetSdk',(us.minSdkVersion??'—')+' / '+(us.targetSdkVersion??'—'))}${row('Size',(f.size/1048576).toFixed(2)+' MB')}${row('DEX files',dex)}${row('Native ABIs',esc(abi.join(', ')||'none'))}${row('v1 signature',sig?'present':'v2+/unsigned',sig?'ok':'w')}
+${row('Activities / Services / Receivers / Providers',['activity','service','receiver','provider'].map(t=>A(t).length).join(' / '))}</div>
+<div class="card"><h3>Suspicious Config</h3>${sus.map(([x,c])=>row('⚠',x,c)).join('')||row('✔','Kuch suspicious nahi mila','ok')}</div>
+<div class="card"><h3>SDKs / Frameworks</h3>${sk.map(x=>`<span class="chip">${x}</span>`).join('')||'None detected'}</div>
+<div class="card"><h3>Permissions (${pm.length})</h3>${pm.map(p=>`<span class="chip ${DG.test(p)?'bad':''}">${esc(p.replace('android.permission.',''))}</span>`).join('')||'None'}</div>`}catch(e){o.innerHTML=`<div class="card bad">Error: ${esc(e)}</div>`}}
+const dz=$('#dz'),af=$('#af');dz.onclick=()=>af.click();af.onchange=()=>af.files[0]&&apk(af.files[0]);
+dz.ondragover=e=>{e.preventDefault();dz.classList.add('h')};dz.ondragleave=()=>dz.classList.remove('h');dz.ondrop=e=>{e.preventDefault();dz.classList.remove('h');apk(e.dataTransfer.files[0])};
 
-result.innerHTML=
-'<span class="status-danger">⚠ Possible Phishing URL Detected</span>';
-
-}else{
-
-result.innerHTML=
-'<span class="status-safe">✅ URL Appears Safe</span>';
-}
-}
-
-function analyzeEmail(){
-
-let text=document.getElementById('emailText').value.toLowerCase();
-let result=document.getElementById('emailResult');
-
-let risk=
-text.includes('urgent') ||
-text.includes('bank') ||
-text.includes('verify') ||
-text.includes('password');
-
-if(risk){
-
-result.innerHTML=
-'<span class="status-danger">⚠ High Phishing Probability</span>';
-
-}else{
-
-result.innerHTML=
-'<span class="status-safe">✅ No Major Indicators Found</span>';
-}
-}
-
-function generateTraffic(){
-
-let log=document.getElementById('trafficLog');
-
-log.innerHTML='';
-
-let packets=[
-'TCP 192.168.1.10 → 142.250.186.14',
-'UDP 172.16.1.5 → 8.8.8.8',
-'HTTP GET /login',
-'DNS Query microsoft.com',
-'TLS Handshake Established',
-'HTTPS Request api.github.com'
-];
-
-let i=0;
-
-let interval=setInterval(()=>{
-
-let div=document.createElement('div');
-div.className='log';
-div.textContent=
-new Date().toLocaleTimeString()
-+' | '
-+packets[Math.floor(Math.random()*packets.length)];
-
-log.prepend(div);
-
-i++;
-
-if(i>25)
-clearInterval(interval);
-
-},500);
-}
-
-</script>
-
-</body>
-</html>
+/* 5. PASSWORD */
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(''),H=(a,s)=>crypto.subtle.digest(a,new TextEncoder().encode(s)).then(hex);
+const fmt=s=>{if(s<1)return'instant';for(const[l,n]of[['sec',60],['min',60],['hours',24],['days',365],['years',1e3],['thousand yrs',1e3],['million yrs',1e3],['billion yrs',1e3]]){if(s<n)return s.toFixed(1)+' '+l;s/=n}return'trillions of years'};
+$('#pw').oninput=()=>{const s=$('#pw').value,n=s.length,p=(/[a-z]/.test(s)*26)+(/[A-Z]/.test(s)*26)+(/\d/.test(s)*10)+(/[\W_]/.test(s)*33);let e=n?n*Math.log2(p):0;
+const weak=/^(password|123456|qwerty|admin|letmein|welcome|iloveyou|abc123)/i.test(s)||/(.)\1{2,}/.test(s)||/(0123|1234|2345|abcd|qwer)/i.test(s);if(weak)e*=.5;
+const sc=Math.min(100,e/80*100),[l,c]=e<28?['Very weak','var(--bad)']:e<36?['Weak','var(--bad)']:e<60?['Fair','var(--w)']:e<80?['Strong','var(--a)']:['Excellent','var(--a)'];
+$('#pb').style.cssText=`width:${sc}%;background:${c}`;$('#po').innerHTML=n?row('Rating',l,e<60?'w':'ok')+row('Length',n)+row('Charset pool',p)+row('Entropy',e.toFixed(1)+' bits')+row('Crack time (10B guesses/s)',fmt(2**e/2/1e10))+row('Lower/Upper/Digit/Symbol',[/[a-z]/,/[A-Z]/,/\d/,/[\W_]/].map(r=>r.test(s)?'✔':'✘').join(' '))+(weak?row('Warning','Common pattern/repeat mila','bad'):''):'';
+$('#hbo').textContent=''};
+$('#hb').onclick=async()=>{const s=$('#pw').value,o=$('#hbo');if(!s)return;o.textContent='Checking (k-anonymity: sirf 5 chars bheje jate hain)…';try{const h=(await H('SHA-1',s)).toUpperCase(),t=await(await fetch('https://api.pwnedpasswords.com/range/'+h.slice(0,5))).text(),m=t.split('\n').find(l=>l.startsWith(h.slice(5)));o.innerHTML=m?`<span class="bad">⚠ ${(+m.split(':')[1]).toLocaleString()} breaches me mila – use na karein</span>`:'<span class="ok">✔ Known breaches me nahi mila</span>'}catch{o.textContent='Check fail hua'}};
+$('#hi').oninput=async()=>{const s=$('#hi').value;$('#ho').innerHTML=s?(await Promise.all(['SHA-1','SHA-256','SHA-384','SHA-512'].map(async a=>row(a,await H(a,s))))).join(''):''};
+$('#gl').oninput=()=>$('#glv').textContent='Length: '+$('#gl').value;
+const gen=()=>{const S=[[/[a-z]/,'abcdefghijklmnopqrstuvwxyz'],[/[A-Z]/,'ABCDEFGHIJKLMNOPQRSTUVWXYZ'],[/\d/,'0123456789'],[/[^\w]/,'!@#$%^&*()-_=+[]{};:,.<>?']].filter((_,i)=>$('#g'+(i+1)).checked);if(!S.length)return;const cs=S.map(x=>x[1]).join(''),n=+$('#gl').value;let p;
+do{const r=crypto.getRandomValues(new Uint32Array(n));p=[...r].map(x=>cs[x%cs.length]).join('')}while(!S.every(([r])=>r.test(p)));$('#go').value=p};
+$('#gB').onclick=gen;$('#gc').onclick=()=>navigator.clipboard?.writeText($('#go').value);gen();
+</script></body></html>
